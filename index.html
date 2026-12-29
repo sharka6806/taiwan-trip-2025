@@ -372,8 +372,8 @@ html, body {
   top: 50%;
   transform: translateY(-50%) scale(0.86) rotate(4deg);
   z-index: 25;
-  width: 318px;
-  max-width: calc(100vw - 28px);
+  width: 406px;
+  max-width: min(406px, 44vw);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.48s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.34s ease;
@@ -1057,9 +1057,9 @@ html, body {
   .washi-tape { width: 58px; height: 14px; top: -8px; }
   .polaroid-close { top: 5px; right: 5px; width: 22px; height: 22px; font-size: 12px; }
   .polaroid-photo-frame {
-    width: 112px;
-    min-width: 112px;
-    height: 108px;
+    width: 146px;
+    min-width: 146px;
+    height: 140px;
     aspect-ratio: auto;
     flex-shrink: 0;
   }
@@ -1083,10 +1083,10 @@ html, body {
   }
   .polaroid-note {
     font-size: 11.5px;
-    line-height: 1.4;
+    line-height: 1.45;
     margin-bottom: 4px;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -1599,8 +1599,8 @@ window.__TRIP_DATA__ = {"title": "2025 暑假環島軌跡手札", "subtitle": "2
 
   function focusOnPoint(wx, wy, desiredScale) {
     if (!cam.follow) return;
-    const offsetScreenX = (cw > 720 && state.phase === 'dwell') ? -155 : 0;
-    const offsetScreenY = (cw <= 720 && state.phase === 'dwell') ? -48 : 0;
+    const offsetScreenX = (cw > 720 && state.phase === 'dwell') ? -195 : 0;
+    const offsetScreenY = (cw <= 720 && state.phase === 'dwell') ? -64 : 0;
     cam.tScale = Math.max(MIN_SCALE, Math.min(desiredScale, MAX_SCALE));
     cam.tx = wx - offsetScreenX / cam.tScale;
     cam.ty = wy - offsetScreenY / cam.tScale;
